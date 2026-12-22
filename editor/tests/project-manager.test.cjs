@@ -717,6 +717,12 @@ test('ProjectManager can create a blank project beside the Demo template', async
         assert.equal(fs.existsSync(path.join(targetPath, 'js', 'libs', 'pixi.js')), true);
         assert.equal(fs.existsSync(path.join(targetPath, 'data', 'Map001.json')), true);
         assert.equal(fs.existsSync(path.join(targetPath, 'data', 'Map002.json')), false, 'no Demo maps were copied');
+        const wood = path.join(targetPath, 'img', 'materials', 'Wood.png');
+        const bundledWood = path.join(manager.getTemplateProjectPath(), 'img', 'materials', 'Wood.png');
+        assert.deepEqual(fs.readFileSync(wood), fs.readFileSync(bundledWood));
+        fs.writeFileSync(wood, 'custom wood');
+        manager.ensureDefaultWoodMaterial(targetPath);
+        assert.equal(fs.readFileSync(wood, 'utf8'), 'custom wood');
         const mapInfos = readJson(path.join(targetPath, 'data', 'MapInfos.json')).filter(Boolean);
         assert.equal(mapInfos.length, 1, 'a blank project starts with one map');
         const system = readJson(path.join(targetPath, 'data', 'System.json'));
